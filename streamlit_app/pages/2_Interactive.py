@@ -94,6 +94,7 @@ if len(kontrollen) == 0:
 st.header("2. Parallel Trends", anchor=False)
 
 # Zeige_grafik zentriert einfach grafik, nur f.grafik_trend => nicht zentriert
+zeige_grafik(f.grafik_trends_log(df, kanton, kontrollen)) 
 zeige_grafik(f.grafik_trends(df, kanton, kontrollen))
 zeige_grafik(f.grafik_trends_durchschnitt(df, kanton, kontrollen))
 # ------------------------------------------------------------

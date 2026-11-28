@@ -14,6 +14,7 @@ seiten = st.navigation([
     st.Page("pages/0_Startseite.py", title="Home", default=True),
     st.Page("pages/1_Analysis.py", title="Analysis"),
     st.Page("pages/2_Interactive.py", title="Interactive"),
+    st.Page("pages/3_Sources.py", title = "Sources")
 ], position="top")
 
 seiten.run()

@@ -98,6 +98,7 @@ if kanton is None:
     st.info("Please choose a canton with minimum wage.")
 else:
     kontrollen = f.KONTROLLEN[kanton]
+    zeige_grafik(f.grafik_trends_log(df, kanton, kontrollen)) 
     zeige_grafik(f.grafik_trends(df, kanton, kontrollen))
     zeige_grafik(f.grafik_trends_durchschnitt(df, kanton, kontrollen))
 
