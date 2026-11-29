@@ -35,18 +35,13 @@ st.write("Choose a canton with a minimum wage and one or more control cantons. "
 st.header("1. Your selection", anchor=False)
 
 
-# Farben der Auswahl: Mindestlohn-Kanton hellblau, Kontrollkantone hellorange (wie in der DiD-Grafik)
+# Farben der Auswahl: Mindestlohn-Kanton hellblau (Kontrollkantone siehe unten)
 st.markdown("""
 <style>
 .st-key-kanton button[data-selected="true"],
 .st-key-kanton [data-testid="stBaseButton-pillsActive"] {
     background-color: #d6e0f5 !important;
     border-color: #0028A5 !important;
-}
-.st-key-kontrollen button[data-selected="true"],
-.st-key-kontrollen [data-testid="stBaseButton-pillsActive"] {
-    background-color: #fde2d2 !important;
-    border-color: #E8732A !important;
 }
 .st-key-kanton button[data-selected="true"] *,
 .st-key-kontrollen button[data-selected="true"] * {
@@ -75,6 +70,14 @@ kontrollen = st.pills(
     default=[],
     key="kontrollen",
 )
+
+# Ausgewählte Pills bekommen die gleiche Farbe wie ihre Linie in der Grafik
+css = ""
+for nr, k in enumerate(kontrollen):
+    pos = moegliche_kontrollen.index(k) + 1      # Position der Pill in der Liste
+    farbe = f.kontroll_farbe(nr)                 # gleiche Farbe wie in der Grafik
+    css += f'.st-key-kontrollen button:nth-of-type({pos})[data-selected="true"] {{background-color: {farbe} !important; border-color: {farbe} !important;}}\n'
+st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 # Ohne Mindestlohn-Kanton keine Analyse möglich
 if kanton is None:

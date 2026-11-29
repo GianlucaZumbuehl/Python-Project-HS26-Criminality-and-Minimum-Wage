@@ -25,6 +25,17 @@ ERSTES_VOLLES_JAHR = {"Neuenburg": 2018, "Genf": 2021, "Basel-Stadt": 2023}
 # Farbe des Mindestlohn Kantons in allen Grafiken (UZH Blau)
 HAUPTKANTON_FARBE = "#0028A5"
 
+# Helle Farben für Kontrollkantone nach Reihenfolge: 1. Kontrolle grün, 2. rosa, 3. hellblau usw.
+KONTROLL_FARBEN = ["#66C2A5", "#E78AC3", "#80B1D3", "#A6D854", "#BC80BD", "#8DD3C7",
+                   "#F08080", "#B39DDB", "#D4A5A5", "#7ED957", "#9ECAE1"]
+
+# Durchschnitt der Kontrollkantone (Durchschnittsgrafik und DiD) und Cutoff-Linie
+KONTROLL_DURCHSCHNITT_FARBE = "#66C2A5"
+CUTOFF_FARBE = "black"
+
+def kontroll_farbe(nr):
+    return KONTROLL_FARBEN[nr % len(KONTROLL_FARBEN)]  # bei mehr Kantonen wieder von vorne
+
 # Einheitliches Layout: alle Grafiken gleich gross und die Achsen an derselben Stelle,
 # damit sie auf der Webseite bündig untereinander stehen
 GRAFIK_GROESSE = (12, 6.5)
@@ -58,27 +69,15 @@ def daten_laden():
 # Für die App angepasst:
 #   - als Funktion mit df, kanton, kontrollen (statt fester Paare) und return statt plt.show()
 #   - Formel: (np.exp(log - Basis) - 1) * 100 statt (log - Basis) / Basis * 100
-#   - Farbe für Kantone, die nicht in colour_cantons stehen (sonst Fehler auf Seite 2)
+#   - Farben der Kontrollkantone nach Reihenfolge aus KONTROLL_FARBEN (statt fest pro Kanton)
 
 def grafik_trends(df, kanton, kontrollen):
   data = df.copy()
   data['AccusedLog'] = (np.log(data['AccusedRate']))
 
   plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = "#14BC60C5"
+  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
   colour2 = "#14BC60C5"
-  colour_cantons = {
-      "Aargau":           "#4EA994C5",  # purple
-      "Basel-Stadt":      "#0028A5",  # yellow-green
-      "Bern":             "#CE8E4FC5",  # orange
-      "Genf":             "#0028A5",  # red
-      "Luzern":           "#4F4FCEC5",  # indigo
-      "Neuenburg":        "#0028A5",  # light blue
-      "Solothurn":        "#CE4FA2C5",  # pink
-      "St. Gallen":       "#4FCEC6C5",  # cyan
-      "Thurgau":          "#7F7F7FC5",  # gray
-      "Wallis":           "#4FCE4FC5",  # green
-      }
 
   # 1. Filtering subset for the selected cantons
   subset = data[data['Canton'].isin([kanton] + kontrollen)]
@@ -96,7 +95,7 @@ def grafik_trends(df, kanton, kontrollen):
         canton_data['Year'],
         canton_data['NormalizedChange'],
         marker='o',
-        color=colour_cantons.get(canton, "#7F7F7FC5"),
+        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
         linewidth=2,
         label=canton)
   if 'Basel-Stadt' in [kanton] + kontrollen: #adding dotted line for minimum-wage-introduction
@@ -138,10 +137,10 @@ def grafik_trends_durchschnitt(df, kanton, kontrollen):
   data['AccusedLog'] = (np.log(data['AccusedRate']))
 
   plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = "#14BC60C5"
+  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
   colour2 = "#14BC60C5"
   colour_treated = "#0028A5"   # blue (wie die Mindestlohn-Kantone oben)
-  colour_controls = "#eb6834"  # orange
+  colour_controls = KONTROLL_DURCHSCHNITT_FARBE
 
   # 1. Mindestlohn-Kanton und Durchschnitt der Kontrollkantone pro Jahr
   treated_data = data[data['Canton'] == kanton].groupby('Year', as_index=False)['AccusedLog'].mean()
@@ -189,19 +188,7 @@ def grafik_trends_log(df, kanton, kontrollen):
   data['AccusedLog'] = (np.log(data['AccusedRate']))
 
   plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = "#14BC60C5"
-  colour_cantons = {
-      "Aargau":           "#4EA994C5",  # purple
-      "Basel-Stadt":      "#0028A5",  # yellow-green
-      "Bern":             "#CE8E4FC5",  # orange
-      "Genf":             "#0028A5",  # red
-      "Luzern":           "#4F4FCEC5",  # indigo
-      "Neuenburg":        "#0028A5",  # light blue
-      "Solothurn":        "#CE4FA2C5",  # pink
-      "St. Gallen":       "#4FCEC6C5",  # cyan
-      "Thurgau":          "#7F7F7FC5",  # gray
-      "Wallis":           "#4FCE4FC5",  # green
-      }
+  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
 
   # 1. Filtering subset for the selected cantons
   subset = data[data['Canton'].isin([kanton] + kontrollen)]
@@ -216,7 +203,7 @@ def grafik_trends_log(df, kanton, kontrollen):
         canton_data['Year'],
         canton_data['AccusedLog'],
         marker='o',
-        color=colour_cantons.get(canton, "#7F7F7FC5"),
+        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
         linewidth=2,
         label=canton)
   plt.axvline(x=EINFUEHRUNG[kanton] - 1, color=colour1, linestyle='dotted', linewidth=1.5,
@@ -261,10 +248,10 @@ def grafik_event_study(df, kanton, kontrollen):
 
     plt.rcParams['font.family'] = 'Times New Roman'  # gleiche Schrift wie Parallel Trends
     fig, ax = plt.subplots(figsize=(12, 5.5))
-    ax.plot(referenz.index, referenz.values, "o", color="#eb6834",
+    ax.plot(referenz.index, referenz.values, "o", color="#80B1D3",  # Referenzjahr hellblau
             label=f"Reference year ({jahr - 1})")
     ax.axhline(0, color="#14BC60C5", linewidth=0.8, alpha=0.5)
-    ax.axvline(jahr, color="#14BC60C5", linestyle="dotted", linewidth=1.5,
+    ax.axvline(jahr, color=CUTOFF_FARBE, linestyle="dotted", linewidth=1.5,
                label=f"Minimum wage introduction ({jahr})")
     # blaue Punkte = Effekt pro Jahr; in der Legende mit der Liste der Kontrollkantone
     ax.plot(punkte.index, punkte.values, "o", color=HAUPTKANTON_FARBE,
@@ -333,7 +320,7 @@ def grafik_did(df, kanton, kontrollen):
     ax.plot(x, kontrafakt, color=HAUPTKANTON_FARBE, linestyle="--",
             label=f"{kanton} without min. wage (counterfactual)")
     ax.plot(x, treat, color=HAUPTKANTON_FARBE, label=f"{kanton} (minimum wage)")
-    ax.plot(x, kontrolle, color="#eb6834", label="Control cantons (average)")
+    ax.plot(x, kontrolle, color=KONTROLL_DURCHSCHNITT_FARBE, label="Control cantons (average)")
 
     # log-skalierte Achse, beschriftet in %
     ax.set_yscale("log")
