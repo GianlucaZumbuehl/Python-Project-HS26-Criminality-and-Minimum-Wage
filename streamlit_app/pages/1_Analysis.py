@@ -56,7 +56,7 @@ own minimum wages. Recently it has also become more common that municipalities s
 own minimum wages, for example Luzern since January 2026 and Zürich, where the policy will
 be implemented starting in January 2027. In Switzerland minimum wages are new political
 territory, and courts have only recently clarified their legality, for cantons in 2017
-(BGE 143 I 403, 2017) and municipalities in may 2026 (BGer 2C_28/2025, 2026).
+(BGE 143 I 403, 2017) and municipalities in May 2026 (BGer 2C_28/2025, 2026).
 
 Interestingly, minimum wages in Switzerland are seen as an interference with economic
 freedom, which is generally not permitted. Therefore, minimum wages are only allowed as a
