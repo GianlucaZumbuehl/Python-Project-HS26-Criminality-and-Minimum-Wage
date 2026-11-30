@@ -61,8 +61,7 @@ def footer():
     st.divider()
     st.markdown("""
     <p style='text-align:center; color:#555555; font-size:0.9rem;'>
-    PLATZHALTER: Namen der Gruppe<br>
-    PLATZHALTER: Python Seminar HS 2026, Universität Zürich<br>
-    PLATZHALTER: Datenquellen (z.&nbsp;B. BFS Polizeiliche Kriminalstatistik)
-    </p>
+    Caner Özgü, Annette Schaudt, Gian-Luca Zumbühl<br>
+    Data Analysis with Python HS 2026, Universität Zürich<br>
+    
     """, unsafe_allow_html=True)

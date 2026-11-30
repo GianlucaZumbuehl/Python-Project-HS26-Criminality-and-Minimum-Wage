@@ -26,15 +26,40 @@ ERSTES_VOLLES_JAHR = {"Neuenburg": 2018, "Genf": 2021, "Basel-Stadt": 2023}
 HAUPTKANTON_FARBE = "#0028A5"
 
 # Helle Farben für Kontrollkantone nach Reihenfolge: 1. Kontrolle grün, 2. rosa, 3. hellblau usw.
-KONTROLL_FARBEN = ["#66C2A5", "#E78AC3", "#80B1D3", "#A6D854", "#BC80BD", "#8DD3C7",
-                   "#F08080", "#B39DDB", "#D4A5A5", "#7ED957", "#9ECAE1"]
+# KONTROLL_FARBEN = ["#66C2A5", "#E78AC3", "#80B1D3", "#A6D854", "#BC80BD", "#8DD3C7",
+#                    "#F08080", "#B39DDB", "#D4A5A5", "#7ED957", "#9ECAE1"]
+
+# Alle möglichen Kontrollkantone (alphabetisch, wie die Pills auf Interactive).
+# Jeder Kanton bekommt eine feste Farbe: 1. Kanton = 1. Farbe usw.
+ALLE_KONTROLLEN = ["Aargau", "Basel-Landschaft", "Bern", "Freiburg", "Luzern", "Solothurn",
+                   "St. Gallen", "Thurgau", "Waadt", "Wallis", "Zürich"]
+
+# Feste Farbe pro Kanton (gleiche Reihenfolge wie ALLE_KONTROLLEN).
+# Ähnliche Farben wurden ersetzt (Solothurn, Thurgau, Waadt, Wallis, Zürich),
+# damit sich alle Kantone gut unterscheiden lassen.
+KONTROLL_FARBEN = [
+    "#66C2A5",  # Aargau: grün
+    "#E78AC3",  # Basel-Landschaft: rosa
+    "#80B1D3",  # Bern: hellblau
+    "#A6D854",  # Freiburg: hellgrün
+    "#BC80BD",  # Luzern: violett
+    "#FFD92F",  # Solothurn: gelb (vorher #8DD3C7, zu ähnlich wie Aargau)
+    "#F08080",  # St. Gallen: lachsrot
+    "#FDB462",  # Thurgau: orange (vorher #B39DDB, zu ähnlich wie Luzern)
+    "#C68A5A",  # Waadt: braun (vorher #D4A5A5, zu ähnlich wie St. Gallen)
+    "#E5C494",  # Wallis: beige (vorher #7ED957, zu ähnlich wie Freiburg)
+    "#B3B3B3",  # Zürich: grau (vorher #9ECAE1, zu ähnlich wie Bern)
+]
 
 # Durchschnitt der Kontrollkantone (Durchschnittsgrafik und DiD) und Cutoff-Linie
 KONTROLL_DURCHSCHNITT_FARBE = "#66C2A5"
 CUTOFF_FARBE = "black"
 
-def kontroll_farbe(nr):
-    return KONTROLL_FARBEN[nr % len(KONTROLL_FARBEN)]  # bei mehr Kantonen wieder von vorne
+# def kontroll_farbe(nr):
+#     return KONTROLL_FARBEN[nr % len(KONTROLL_FARBEN)]  # bei mehr Kantonen wieder von vorne
+
+def kontroll_farbe(kanton):
+    return KONTROLL_FARBEN[ALLE_KONTROLLEN.index(kanton)]  # feste Farbe pro Kanton
 
 # Einheitliches Layout: alle Grafiken gleich gross und die Achsen an derselben Stelle,
 # damit sie auf der Webseite bündig untereinander stehen
@@ -69,7 +94,8 @@ def daten_laden():
 # Für die App angepasst:
 #   - als Funktion mit df, kanton, kontrollen (statt fester Paare) und return statt plt.show()
 #   - Formel: (np.exp(log - Basis) - 1) * 100 statt (log - Basis) / Basis * 100
-#   - Farben der Kontrollkantone nach Reihenfolge aus KONTROLL_FARBEN (statt fest pro Kanton)
+#   - (vorher: Farben der Kontrollkantone nach Reihenfolge aus KONTROLL_FARBEN)
+#   - Farben der Kontrollkantone: feste Farbe pro Kanton aus KONTROLL_FARBEN
 
 def grafik_trends(df, kanton, kontrollen):
   data = df.copy()
@@ -95,7 +121,8 @@ def grafik_trends(df, kanton, kontrollen):
         canton_data['Year'],
         canton_data['NormalizedChange'],
         marker='o',
-        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+        # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(canton),
         linewidth=2,
         label=canton)
   if 'Basel-Stadt' in [kanton] + kontrollen: #adding dotted line for minimum-wage-introduction
@@ -203,7 +230,8 @@ def grafik_trends_log(df, kanton, kontrollen):
         canton_data['Year'],
         canton_data['AccusedLog'],
         marker='o',
-        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+        # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(canton),
         linewidth=2,
         label=canton)
   plt.axvline(x=EINFUEHRUNG[kanton] - 1, color=colour1, linestyle='dotted', linewidth=1.5,

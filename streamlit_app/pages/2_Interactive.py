@@ -1,4 +1,3 @@
-
 # Code von Caner
 # SEITE 2: Interaktiv (Caner)
 # Die Person wählt selbst einen Mindestlohn-Kanton und Kontrollkantone.
@@ -73,9 +72,12 @@ kontrollen = st.pills(
 
 # Ausgewählte Pills bekommen die gleiche Farbe wie ihre Linie in der Grafik
 css = ""
-for nr, k in enumerate(kontrollen):
+# for nr, k in enumerate(kontrollen):
+#     pos = moegliche_kontrollen.index(k) + 1      # Position der Pill in der Liste
+#     farbe = f.kontroll_farbe(nr)                 # gleiche Farbe wie in der Grafik
+for k in kontrollen:
     pos = moegliche_kontrollen.index(k) + 1      # Position der Pill in der Liste
-    farbe = f.kontroll_farbe(nr)                 # gleiche Farbe wie in der Grafik
+    farbe = f.kontroll_farbe(k)                  # feste Farbe pro Kanton, wie in der Grafik
     css += f'.st-key-kontrollen button:nth-of-type({pos})[data-selected="true"] {{background-color: {farbe} !important; border-color: {farbe} !important;}}\n'
 st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
@@ -94,15 +96,17 @@ if len(kontrollen) == 0:
 # ------------------------------------------------------------
 # 2. Parallel Trends (Funktion aus funktionen.py)
 # ------------------------------------------------------------
+st.divider()  # feine Linie vor jedem neuen Abschnitt
 st.header("2. Parallel Trends", anchor=False)
 
 # Zeige_grafik zentriert einfach grafik, nur f.grafik_trend => nicht zentriert
-zeige_grafik(f.grafik_trends_log(df, kanton, kontrollen)) 
+zeige_grafik(f.grafik_trends_log(df, kanton, kontrollen))
 zeige_grafik(f.grafik_trends(df, kanton, kontrollen))
 zeige_grafik(f.grafik_trends_durchschnitt(df, kanton, kontrollen))
 # ------------------------------------------------------------
 # 3. Difference-in-Differences
 # ------------------------------------------------------------
+st.divider()  # feine Linie vor jedem neuen Abschnitt
 st.header("3. Difference-in-Differences", anchor=False)
 
 zeige_grafik(f.grafik_did(df, kanton, kontrollen))
@@ -122,6 +126,7 @@ st.caption("Standard errors: HC1 (robust).")
 # ------------------------------------------------------------
 # 4. Event Study
 # ------------------------------------------------------------
+st.divider()  # feine Linie vor jedem neuen Abschnitt
 st.header("4. Event Study", anchor=False)
 
 zeige_grafik(f.grafik_event_study(df, kanton, kontrollen))
