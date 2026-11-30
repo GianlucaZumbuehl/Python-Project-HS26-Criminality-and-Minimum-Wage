@@ -270,22 +270,22 @@ other canton-specific changes that came into effect at the same time. This is th
 Neuenburg and Genf.
 
 In Neuenburg in 2017 the social assistance for 18- to 34-year-olds was reduced
-(https://www.lematin.ch/story/neuchatel-reduit-l-aide-sociale-des-jeunes-adultes-918391278191).
+(Agence télégraphique suisse, 2017).
 This change hit the target group at a similar time as the introduction of the minimum wage.
 It probably favoured shoplifting and led to a potential underestimation of our minimum wage
 effect.
 
 In Genf the minimum wage came into force on 1 November 2020. Already on the following day,
 Genf entered a semi-lockdown and closed restaurants and all non-essential shops
-(https://lenews.ch/2020/11/02/covid-geneva-goes-into-semi-lockdown/). Additionally, in 2021
+(Le News, 2020). Additionally, in 2021
 workers in precarious employment received cantonal compensation for their loss of income
-during the pandemic (https://www.letemps.ch/suisse/geneve/geneve-laide-durgence-plus-precaires-triomphe).
+during the pandemic (Revello, 2021).
 Both measures potentially influence shoplifting independently of the minimum wage.
 
 In Basel-Stadt, we found no other measures specifically targeting young adults. But it should
 be noted that the minimum wage in the retail sector was only implemented in July 2023, so the
 effect may be delayed
-(https://www.bs.ch/medienmitteilungen/2023-ab-mitte-2023-gilt-der-kantonale-mindestlohn-auch-im-detailhandel).
+(Regierungsrat des Kantons Basel-Stadt, 2023).
 This is consistent with the continuous decline.
 
 Apart from the internal validity, the external validity is also questionable. We explicitly
@@ -296,7 +296,6 @@ other age groups. Additionally, we argue that Switzerland has a different social
 system than other countries. Because of this, our results for Switzerland are not
 necessarily generalisable to other countries.
 """)
-# TODO Basel-Stadt: Detailhandel ab Juli 2023 in der Medienmitteilung prüfen
 
 
 layout.footer()
