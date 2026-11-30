@@ -72,14 +72,14 @@ should benefit most from this. We therefore asked ourselves how this effect coul
 measured. We decided to analyse the effect of an introduction of minimum wage policies on
 shoplifting rates because this is a crime that often happens spontaneously, and often
 relates to everyday consumer goods.
-(Quelle: https://www.bmi.gv.at/magazinfiles/2013/03_04/files/ladendiebstahl.pdf)
+(Steensma, 1977)
 """)
 
 st.subheader("Research Question", anchor=False)
 st.markdown("""
 Our analysis only includes data for people between the ages of twenty and twenty-nine
 because young workers account for a disproportionate share of all low-wage workers.
-(Quelle: Employment Policy Department EMPLOYMENT Working Paper – International Labour Office Geneva)
+(Grimshaw, 2014)
 
 This leads us to our research question: **Do minimum wages influence shoplifting by
 20- to 29-year-olds?**
@@ -107,7 +107,7 @@ cantons do not have many shoplifting cases, this causes N/As in the dataset, whi
 necessary to omit cantons where there are not enough data points.
 
 Since convictions are subject to a serious time-lag, as it can take years between crime and
-conviction (BFS, Strafurteilsstatistik 1984–2014, p. 10), it is more appropriate to use
+conviction (BFS, 2015), it is more appropriate to use
 accusations for a time-critical analysis like a Difference-in-Differences.
 """)
 
