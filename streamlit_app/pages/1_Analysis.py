@@ -56,7 +56,7 @@ own minimum wages. Recently it has also become more common that municipalities s
 own minimum wages, for example Luzern since January 2026 and Zürich, where the policy will
 be implemented starting in January 2027. In Switzerland minimum wages are new political
 territory, and courts have only recently clarified their legality, for cantons in 2017
-(BGE 143 I 403, 2017) and municipalities in June 2026 (BGer 2C_28/2025, 2026).
+(BGE 143 I 403, 2017) and municipalities in may 2026 (BGer 2C_28/2025, 2026).
 
 Interestingly, minimum wages in Switzerland are seen as an interference with economic
 freedom, which is generally not permitted. Therefore, minimum wages are only allowed as a
@@ -277,15 +277,13 @@ effect.
 
 In Genf the minimum wage came into force on 1 November 2020. Already on the following day,
 Genf entered a semi-lockdown and closed restaurants and all non-essential shops
-(Le News, 2020). Additionally, in 2021
-workers in precarious employment received cantonal compensation for their loss of income
+(Le News, 2020). Additionally, in 2021 workers in precarious employment received cantonal compensation for their loss of income
 during the pandemic (Revello, 2021).
 Both measures potentially influence shoplifting independently of the minimum wage.
 
 In Basel-Stadt, we found no other measures specifically targeting young adults. But it should
 be noted that the minimum wage in the retail sector was only implemented in July 2023, so the
-effect may be delayed
-(Regierungsrat des Kantons Basel-Stadt, 2023).
+effect may be delayed (Regierungsrat Basel-Stadt, 2023).
 This is consistent with the continuous decline.
 
 Apart from the internal validity, the external validity is also questionable. We explicitly
@@ -296,6 +294,7 @@ other age groups. Additionally, we argue that Switzerland has a different social
 system than other countries. Because of this, our results for Switzerland are not
 necessarily generalisable to other countries.
 """)
+# TODO Basel-Stadt: Detailhandel ab Juli 2023 in der Medienmitteilung prüfen
 
 
 layout.footer()
