@@ -138,8 +138,7 @@ uebersicht = pd.DataFrame({
     "First full year": list(f.ERSTES_VOLLES_JAHR.values()),
     "Control cantons": [", ".join(f.KONTROLLEN[k]) for k in f.EINFUEHRUNG],
 })
-st.dataframe(uebersicht, hide_index=True)
-
+st.table(uebersicht.style.hide(axis="index"))  # einfache Tabelle ohne Index
 
 # ------------------------------------------------------------
 # 4. Parallel Trends
@@ -223,7 +222,7 @@ st.divider()  # feine Linie vor jedem neuen Abschnitt
 st.header("6. Results", anchor=False)
 st.markdown("""
 For Neuenburg and Basel-Stadt the regression produces a negative β3. The estimated effect is
-about −41% for Neuenburg (p-value 0.0001) and about −47% for Basel-Stadt (p-value 0.00007),
+ −41.2% for Neuenburg (p-value 0.0001) and −47.1% for Basel-Stadt (p-value 0.00007),
 so both results are statistically significant at the 1% level. For Genf the β3 is positive,
 whilst the p-value is 0.69, making it highly insignificant.
 
