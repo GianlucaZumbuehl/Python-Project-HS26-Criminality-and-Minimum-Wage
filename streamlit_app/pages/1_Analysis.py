@@ -56,7 +56,7 @@ own minimum wages. Recently it has also become more common that municipalities s
 own minimum wages, for example Luzern since January 2026 and Zürich, where the policy will
 be implemented starting in January 2027. In Switzerland minimum wages are new political
 territory, and courts have only recently clarified their legality, for cantons in 2017
-(BGE 143 I 403, 2017) and municipalities in June 2026 (BGer 2C_28/2025, 2026).
+(BGE 143 I 403, 2017) and municipalities in May 2026 (BGer 2C_28/2025, 2026).
 
 Interestingly, minimum wages in Switzerland are seen as an interference with economic
 freedom, which is generally not permitted. Therefore, minimum wages are only allowed as a
@@ -72,14 +72,14 @@ should benefit most from this. We therefore asked ourselves how this effect coul
 measured. We decided to analyse the effect of an introduction of minimum wage policies on
 shoplifting rates because this is a crime that often happens spontaneously, and often
 relates to everyday consumer goods.
-(Quelle: https://www.bmi.gv.at/magazinfiles/2013/03_04/files/ladendiebstahl.pdf)
+(Steensma, 1977)
 """)
 
 st.subheader("Research Question", anchor=False)
 st.markdown("""
 Our analysis only includes data for people between the ages of twenty and twenty-nine
 because young workers account for a disproportionate share of all low-wage workers.
-(Quelle: Employment Policy Department EMPLOYMENT Working Paper – International Labour Office Geneva)
+(Grimshaw, 2014)
 
 This leads us to our research question: **Do minimum wages influence shoplifting by
 20- to 29-year-olds?**
@@ -107,7 +107,7 @@ cantons do not have many shoplifting cases, this causes N/As in the dataset, whi
 necessary to omit cantons where there are not enough data points.
 
 Since convictions are subject to a serious time-lag, as it can take years between crime and
-conviction (BFS, Strafurteilsstatistik 1984–2014, p. 10), it is more appropriate to use
+conviction (BFS, 2015), it is more appropriate to use
 accusations for a time-critical analysis like a Difference-in-Differences.
 """)
 
@@ -270,22 +270,20 @@ other canton-specific changes that came into effect at the same time. This is th
 Neuenburg and Genf.
 
 In Neuenburg in 2017 the social assistance for 18- to 34-year-olds was reduced
-(https://www.lematin.ch/story/neuchatel-reduit-l-aide-sociale-des-jeunes-adultes-918391278191).
+(Agence télégraphique suisse, 2017).
 This change hit the target group at a similar time as the introduction of the minimum wage.
 It probably favoured shoplifting and led to a potential underestimation of our minimum wage
 effect.
 
 In Genf the minimum wage came into force on 1 November 2020. Already on the following day,
 Genf entered a semi-lockdown and closed restaurants and all non-essential shops
-(https://lenews.ch/2020/11/02/covid-geneva-goes-into-semi-lockdown/). Additionally, in 2021
-workers in precarious employment received cantonal compensation for their loss of income
-during the pandemic (https://www.letemps.ch/suisse/geneve/geneve-laide-durgence-plus-precaires-triomphe).
+(Le News, 2020). Additionally, in 2021 workers in precarious employment received cantonal compensation for their loss of income
+during the pandemic (Revello, 2021).
 Both measures potentially influence shoplifting independently of the minimum wage.
 
 In Basel-Stadt, we found no other measures specifically targeting young adults. But it should
 be noted that the minimum wage in the retail sector was only implemented in July 2023, so the
-effect may be delayed
-(https://www.bs.ch/medienmitteilungen/2023-ab-mitte-2023-gilt-der-kantonale-mindestlohn-auch-im-detailhandel).
+effect may be delayed (Regierungsrat Basel-Stadt, 2023).
 This is consistent with the continuous decline.
 
 Apart from the internal validity, the external validity is also questionable. We explicitly

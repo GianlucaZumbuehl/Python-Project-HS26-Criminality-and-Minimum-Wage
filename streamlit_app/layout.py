@@ -48,7 +48,8 @@ def uhr():
     try:
         zone = ZoneInfo(st.context.timezone or "Europe/Zurich")
     except Exception:
-        zone = ZoneInfo("Europe/Zurich")  # falls der Browser keine Zeitzone liefert
+        # falls der Browser keine Zeitzone liefert
+        zone = ZoneInfo("Europe/Zurich")
     jetzt = datetime.now(zone).strftime("%d.%m.%Y&nbsp;&nbsp;&nbsp;%H:%M")
     st.markdown(f"<p style='text-align:right; font-size: 1.5rem;'>{jetzt}</p>",
                 unsafe_allow_html=True)
@@ -61,7 +62,7 @@ def footer():
     st.divider()
     st.markdown("""
     <p style='text-align:center; color:#555555; font-size:0.9rem;'>
-    Caner Özgü, Annette Schaudt, Gian-Luca Zumbühl<br>
+    Caner Özgü, Annette Schaudt, Gian Luca Zumbühl<br>
     Data Analysis with Python HS 2026, Universität Zürich<br>
     
     """, unsafe_allow_html=True)

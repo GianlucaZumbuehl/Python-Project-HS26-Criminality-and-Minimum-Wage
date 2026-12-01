@@ -27,11 +27,35 @@ st.header("Data", anchor=False)
 # 2. Mindestlohn in den Kantonen
 # ------------------------------------------------------------
 st.header("Minimum wage laws", anchor=False)
-# Hier Quellen ergänzen (gleicher Aufbau wie bei Software)
+st.markdown("""
+- **BGE 143 I 403 (2017).** Judgment of the Swiss Federal Supreme Court 2C_774/2014 of July 21, 2017
+  [in French]. http://relevancy.bger.ch/cgi-bin/JumpCGI?id=BGE-143-I-403
+- **BGer 2C_28/2025 (2026).** Judgment of the Swiss Federal Supreme Court of May 12, 2026 [in German].
+  http://relevancy.bger.ch/cgi-bin/JumpCGI?id=12.05.2026_2C_28/2025
+- **Regierungsrat des Kantons Basel-Stadt (2023, January 25).** *Ab Mitte 2023 gilt der kantonale Mindestlohn
+  auch im Detailhandel* [From mid-2023, the cantonal minimum wage also applies to retail] [Press release].
+  https://www.bs.ch/medienmitteilungen/2023-ab-mitte-2023-gilt-der-kantonale-mindestlohn-auch-im-detailhandel
+""")
 
 
 # ------------------------------------------------------------
-# 3. Software (alphabetisch nach Autor)
+# 3. Weitere kantonale Massnahmen (Limitations, alphabetisch nach Autor)
+# ------------------------------------------------------------
+st.header("Other cantonal measures", anchor=False)
+st.markdown("""
+- **Agence télégraphique suisse (2017, January 19).** Neuchâtel réduit l'aide sociale des jeunes adultes
+  [Neuchâtel cuts social assistance for young adults]. *Le Matin*.
+  https://www.lematin.ch/story/neuchatel-reduit-l-aide-sociale-des-jeunes-adultes-918391278191
+- **Le News (2020, November 2).** *Covid: Geneva goes into semi-lockdown*.
+  https://lenews.ch/2020/11/02/covid-geneva-goes-into-semi-lockdown/
+- **Revello, S. (2021, March 7).** A Genève, l'aide d'urgence pour les plus précaires triomphe
+  [In Geneva, emergency aid for the most precarious triumphs]. *Le Temps*.
+  https://www.letemps.ch/suisse/geneve-laide-durgence-plus-precaires-triomphe
+""")
+
+
+# ------------------------------------------------------------
+# 4. Software (alphabetisch nach Autor)
 # ------------------------------------------------------------
 st.header("Software", anchor=False)
 st.markdown("""
