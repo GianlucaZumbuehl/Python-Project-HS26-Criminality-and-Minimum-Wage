@@ -23,7 +23,7 @@ def zeige_grafik(fig, mitte=10):
 
 
 # Ausgewählter Mindestlohn-Kanton hellblau markieren (wie auf Seite 2)
-st.markdown("""f
+st.markdown("""
 <style>
 .st-key-kanton_auswahl button[data-selected="true"],
 .st-key-kanton_auswahl [data-testid="stBaseButton-pillsActive"] {
