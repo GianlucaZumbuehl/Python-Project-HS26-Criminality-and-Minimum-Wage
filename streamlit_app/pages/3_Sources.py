@@ -19,9 +19,8 @@ st.write("In the text we cite sources as (Author, Year). The full references are
 st.header("Data", anchor=False)
 # Hier Quellen ergänzen, z. B.:
 st.markdown("""
-- **(Hayes & Cardone, 2024).** Profile of Shoplifting: Disparity Between the Practice and Prevention. https://doi.org/10.1057/sj.2015.21
-- **(Grimshaw, 2014).** At work but earning less: trends in decent pay and minimum wages for young people. PUBLISHER: International Labour Organization (ILO), Geneva
-- **(BFS, 2015).** "Strafurteilsstatistik 1984–2014 - Langzeitbeobachtung des Rückfalls eines Schweizer Geburtenjahrgangs". PUBLISHER: Bundesamt für Statistik (BfS)
+- **(BFS, 2026).** "Polizeilich registrierte Beschuldigte gemäss Strafgesetzbuch nach Straftat, Kanton, Aufenthaltsgruppe, Geschlecht und Altersklasse". PUBLISHER: Bundesamt für Statistik (BfS)
+- **(BFS, 2026).** "Ständige und nichtständige Wohnbevölkerung nach institutionellen Gliederungen, Staatsangehörigkeit (Kategorie), Geschlecht und Alter, 2010-2025". PUBLISHER: Bundesamt für Statistik (BfS)
 """)
 
 
@@ -37,6 +36,9 @@ st.markdown("""
 - **Regierungsrat des Kantons Basel-Stadt (2023, January 25).** *Ab Mitte 2023 gilt der kantonale Mindestlohn
   auch im Detailhandel* [From mid-2023, the cantonal minimum wage also applies to retail] [Press release].
   https://www.bs.ch/medienmitteilungen/2023-ab-mitte-2023-gilt-der-kantonale-mindestlohn-auch-im-detailhandel
+- **(Hayes & Cardone, 2024).** Profile of Shoplifting: Disparity Between the Practice and Prevention. https://doi.org/10.1057/sj.2015.21
+- **(Grimshaw, 2014).** At work but earning less: trends in decent pay and minimum wages for young people. PUBLISHER: International Labour Organization (ILO), Geneva
+- **(BFS, 2015).** "Strafurteilsstatistik 1984–2014 - Langzeitbeobachtung des Rückfalls eines Schweizer Geburtenjahrgangs". PUBLISHER: Bundesamt für Statistik (BfS)
 """)
 
 
