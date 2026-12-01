@@ -7,7 +7,7 @@ import layout
 st.set_page_config(page_title="Home", layout="wide")
 
 layout.stil()
-layout.uhr()
+#layout.uhr()
 
 
 
@@ -107,3 +107,5 @@ with rechts:
         # Blauer Button am Schluss der Karte (Farbe = primaryColor aus config.toml)
         if st.button("Go to Sources", type="primary"):
             st.switch_page("pages/3_Sources.py")
+
+layout.footer()

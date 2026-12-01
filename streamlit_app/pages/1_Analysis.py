@@ -11,7 +11,7 @@ import layout
 st.set_page_config(page_title="Analysis", layout="wide")
 
 layout.stil()
-layout.uhr()
+#layout.uhr()
 
 df = f.daten_laden()
 

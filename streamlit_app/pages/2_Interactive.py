@@ -10,7 +10,7 @@ import layout
 st.set_page_config(page_title="Interactive", layout="wide")
 
 layout.stil()
-layout.uhr()
+#layout.uhr()
 
 
 df = f.daten_laden()

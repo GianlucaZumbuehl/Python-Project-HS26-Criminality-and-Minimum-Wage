@@ -7,7 +7,7 @@ import layout
 st.set_page_config(page_title="Sources", layout="wide")
 
 layout.stil()
-layout.uhr()
+#layout.uhr()
 
 st.title("Sources", anchor=False)
 st.write("In the text we cite sources as (Author, Year). The full references are listed below.")
