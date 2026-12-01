@@ -283,7 +283,7 @@ def grafik_event_study(df, kanton, kontrollen):
                label=f"Minimum wage introduction ({jahr})")
     # blaue Punkte = Effekt pro Jahr; in der Legende mit der Liste der Kontrollkantone
     ax.plot(punkte.index, punkte.values, "o", color=HAUPTKANTON_FARBE,
-            label="Control cantons")
+            label=f"Difference {kanton} vs. control cantons")
     ax.set_xticks(effekt.index)
     ax.tick_params(axis="x", rotation=45)
     ax.set_xlabel("Year", fontsize=12)
