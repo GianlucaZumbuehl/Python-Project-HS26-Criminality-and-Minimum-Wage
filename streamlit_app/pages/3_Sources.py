@@ -18,9 +18,11 @@ st.write("In the text we cite sources as (Author, Year). The full references are
 # ------------------------------------------------------------
 st.header("Data", anchor=False)
 # Hier Quellen ergänzen, z. B.:
-# st.markdown("""
-# - **Autor (Jahr).** Titel. Ort: Verlag.
-# """)
+st.markdown("""
+- **(Hayes & Cardone, 2024).** Profile of Shoplifting: Disparity Between the Practice and Prevention. https://doi.org/10.1057/sj.2015.21
+- **(Grimshaw, 2014).** At work but earning less: trends in decent pay and minimum wages for young people. PUBLISHER: International Labour Organization (ILO), Geneva
+- **(BFS, 2015).** "Strafurteilsstatistik 1984–2014 - Langzeitbeobachtung des Rückfalls eines Schweizer Geburtenjahrgangs". PUBLISHER: Bundesamt für Statistik (BfS)
+""")
 
 
 # ------------------------------------------------------------

@@ -23,7 +23,7 @@ def zeige_grafik(fig, mitte=10):
 
 
 # Ausgewählter Mindestlohn-Kanton hellblau markieren (wie auf Seite 2)
-st.markdown("""
+st.markdown("""f
 <style>
 .st-key-kanton_auswahl button[data-selected="true"],
 .st-key-kanton_auswahl [data-testid="stBaseButton-pillsActive"] {
@@ -72,7 +72,7 @@ should benefit most from this. We therefore asked ourselves how this effect coul
 measured. We decided to analyse the effect of an introduction of minimum wage policies on
 shoplifting rates because this is a crime that often happens spontaneously, and often
 relates to everyday consumer goods.
-(Steensma, 1977)
+(Hayes & Cardone, 2024)
 """)
 
 st.subheader("Research Question", anchor=False)
