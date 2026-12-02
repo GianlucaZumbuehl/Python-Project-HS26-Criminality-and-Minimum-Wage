@@ -370,3 +370,4 @@ def grafik_did(df, kanton, kontrollen):
             ha="center", va="top", fontsize=12)  # Liste der Kontrollkantone unter der Legende
     layout_anpassen(fig)
     return fig
+

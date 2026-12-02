@@ -15,7 +15,7 @@ layout.stil()
 st.title("Minimum Wage and Crime in Swiss Cantons", anchor=False)  # anchor=False: kein Link-Symbol neben dem Titel
 
 # Hauptfrage grösser als normaler Text
-st.markdown("<p style='font-size: 1.5rem; font-weight: 700;'>Do minimum wages make people steal less?</p>",
+st.markdown("<p style='font-size: 1.5rem; font-weight: 700; margin-top: 2rem;'>Do minimum wages make people steal less?</p>",
             unsafe_allow_html=True)
 
 st.markdown("""
