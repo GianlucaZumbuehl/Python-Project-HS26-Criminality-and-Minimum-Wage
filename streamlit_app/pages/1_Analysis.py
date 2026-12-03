@@ -11,7 +11,7 @@ import layout
 st.set_page_config(page_title="Analysis", layout="wide")
 
 layout.stil()
-#layout.uhr()
+# layout.uhr()
 
 df = f.daten_laden()
 
@@ -244,11 +244,12 @@ that are highly statistically significant. This suggests that the introduction o
 wage policy in these cantons may have contributed to a decline in their shoplifting rates
 for 20- to 29-year-olds.
 
-The data of Genf tells us a different story. For this canton, our estimate is imprecise and
-not statistically significant. There are many possible reasons. One possible explanation is
-that the minimum wage simply had no effect in Genf. However, as we were not able to find
-control cantons with plausible pre-trends, we cannot distinguish between the absence of an
-effect and an undetected effect.
+The data of Genf tells us a different story. After the introduction of the minimum wage, 
+the shoplifting rate among 20–29-year-olds doesn’t really drop. Rather, in 2022 and 2023 
+it raises over the pre-policy level. Our estimate accordingly is positive and far from significant. 
+There could be many possible reasons. One possible explanation is that the minimum wage simply
+had no effect in Genf. Another is that the introduction coincided with pandemic measures, as 
+discussed in the limitations.
 """)
 
 
