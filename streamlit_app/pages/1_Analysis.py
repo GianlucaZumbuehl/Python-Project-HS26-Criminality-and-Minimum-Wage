@@ -276,11 +276,16 @@ This change hit the target group at a similar time as the introduction of the mi
 It probably favoured shoplifting and led to a potential underestimation of our minimum wage
 effect.
 
-In Genf the minimum wage came into force on 1 November 2020. Already on the following day,
-Genf entered a semi-lockdown and closed restaurants and all non-essential shops
-(Le News, 2020). Additionally, in 2021 workers in precarious employment received cantonal compensation for their loss of income
-during the pandemic (Revello, 2021).
-Both measures potentially influence shoplifting independently of the minimum wage.
+The Covid-19 pandemic affected all cantons in 2020 and 2021. 
+So pandemic policies may have influenced shoplifting in both the treatment and the control 
+cantons. The measures were partly national and cantonal, and we didn’t examine them in detail for 
+each canton.  
+Only for Genf did we take a deeper look. The minimum wage came into force on
+1 November 2020. Already on the following day, Genf entered a semi-lockdown and closed 
+restaurants and all non-essential shops (Le News, 2020). Additionally, in 2021 workers in 
+precarious employment received cantonal compensation for their loss of income during the 
+pandemic (Revello, 2021). We cannot control for these pandemic policies, so they may bias our estimates
+in either direction. Therefore our results should be interpreted with caution.
 
 In Basel-Stadt, we found no other measures specifically targeting young adults. But it should
 be noted that the minimum wage in the retail sector was only implemented in July 2023, so the
