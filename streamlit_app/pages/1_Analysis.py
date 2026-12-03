@@ -291,6 +291,8 @@ be noted that the minimum wage in the retail sector was only implemented in July
 effect may be delayed (Regierungsrat Basel-Stadt, 2023).
 This is consistent with the continuous decline.
 
+Something that we also did not regard in our analysis is that generally with statistics on crime there is always unreported cases that are disregarded that might differ significantly from the cases that are represented in the data. This would skew or findings of the effect.
+
 Apart from the internal validity, the external validity is also questionable. We explicitly
 decided to only analyse data for the age group of 20- to 29-year-olds because we assumed that
 they would be impacted more heavily by the introduction of such a law than other age groups.
