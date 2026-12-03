@@ -9,9 +9,8 @@ import statsmodels.formula.api as smf
 import textwrap  # lange Beschriftungen auf mehrere Zeilen umbrechen
 
 
-
 # ============================================================
-# EINSTELLUNGEN (hier anpassen)
+# EINSTELLUNGEN
 # ============================================================
 
 # Pfad zu den Daten: eine Ebene über diesem Ordner, im Ordner von Caner
@@ -58,16 +57,21 @@ CUTOFF_FARBE = "black"
 # def kontroll_farbe(nr):
 #     return KONTROLL_FARBEN[nr % len(KONTROLL_FARBEN)]  # bei mehr Kantonen wieder von vorne
 
+
 def kontroll_farbe(kanton):
-    return KONTROLL_FARBEN[ALLE_KONTROLLEN.index(kanton)]  # feste Farbe pro Kanton
+    # feste Farbe pro Kanton
+    return KONTROLL_FARBEN[ALLE_KONTROLLEN.index(kanton)]
+
 
 # Einheitliches Layout: alle Grafiken gleich gross und die Achsen an derselben Stelle,
 # damit sie auf der Webseite bündig untereinander stehen
 GRAFIK_GROESSE = (12, 6.5)
 
+
 def layout_anpassen(fig):
     fig.set_size_inches(GRAFIK_GROESSE)
     fig.subplots_adjust(left=0.08, right=0.97, top=0.90, bottom=0.30)
+
 
 # Kontrollkantone mit parallelen Trends
 KONTROLLEN = {
@@ -79,6 +83,7 @@ KONTROLLEN = {
 # ============================================================
 # DATEN LADEN
 # ============================================================
+
 
 def daten_laden():
     df = pd.read_csv(DATEN)
@@ -98,153 +103,170 @@ def daten_laden():
 #   - Farben der Kontrollkantone: feste Farbe pro Kanton aus KONTROLL_FARBEN
 
 def grafik_trends(df, kanton, kontrollen):
-  data = df.copy()
-  data['AccusedLog'] = (np.log(data['AccusedRate']))
+    data = df.copy()
+    data['AccusedLog'] = (np.log(data['AccusedRate']))
 
-  plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
-  colour2 = "#14BC60C5"
+    plt.rcParams['font.family'] = 'Times New Roman'
+    colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
+    colour2 = "#14BC60C5"
 
-  # 1. Filtering subset for the selected cantons
-  subset = data[data['Canton'].isin([kanton] + kontrollen)]
+    # 1. Filtering subset for the selected cantons
+    subset = data[data['Canton'].isin([kanton] + kontrollen)]
 
-  # 2. Creating canvas
-  plt.figure(figsize=(12, 5.5))
+    # 2. Creating canvas
+    plt.figure(figsize=(12, 5.5))
 
-  # 3. Ploting all cantons onto same graph
-  for canton in [kanton] + kontrollen:
-    canton_data = subset[subset['Canton'] == canton]
-    base_value = canton_data['AccusedLog'].iloc[0]
-    canton_data['NormalizedChange'] = (np.exp(canton_data['AccusedLog'] - base_value) - 1) * 100
+    # 3. Ploting all cantons onto same graph
+    for canton in [kanton] + kontrollen:
+        canton_data = subset[subset['Canton'] == canton]
+        base_value = canton_data['AccusedLog'].iloc[0]
+        canton_data['NormalizedChange'] = (
+            np.exp(canton_data['AccusedLog'] - base_value) - 1) * 100
 
-    plt.plot(
-        canton_data['Year'],
-        canton_data['NormalizedChange'],
-        marker='o',
-        # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
-        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(canton),
-        linewidth=2,
-        label=canton)
-  if 'Basel-Stadt' in [kanton] + kontrollen: #adding dotted line for minimum-wage-introduction
-    plt.axvline(
-      x=2021,
-      color=colour1,
-      linestyle='dotted',
-      linewidth=1.5,
-      label='Last full year without minimum wage 2021')
-  elif 'Genf' in [kanton] + kontrollen:
-    plt.axvline(
-      x=2019,
-      color=colour1,
-      linestyle='dotted',
-      linewidth=1.5,
-      label='Last full year without minimum wage 2019')
-  elif 'Neuenburg' in [kanton] + kontrollen:
-    plt.axvline(
-      x=2016,
-     color=colour1,
-      linestyle='dotted',
-      linewidth=1.5,
-      label='Last full year without minimum wage 2016')
+        plt.plot(
+            canton_data['Year'],
+            canton_data['NormalizedChange'],
+            marker='o',
+            # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+            color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(
+                canton),
+            linewidth=2,
+            label=canton)
+    # adding dotted line for minimum-wage-introduction
+    if 'Basel-Stadt' in [kanton] + kontrollen:
+        plt.axvline(
+            x=2021,
+            color=colour1,
+            linestyle='dotted',
+            linewidth=1.5,
+            label='Last full year without minimum wage 2021')
+    elif 'Genf' in [kanton] + kontrollen:
+        plt.axvline(
+            x=2019,
+            color=colour1,
+            linestyle='dotted',
+            linewidth=1.5,
+            label='Last full year without minimum wage 2019')
+    elif 'Neuenburg' in [kanton] + kontrollen:
+        plt.axvline(
+            x=2016,
+            color=colour1,
+            linestyle='dotted',
+            linewidth=1.5,
+            label='Last full year without minimum wage 2016')
 
-  # 4. Add titles, labels, and return the plot
-  plt.title(f'Crime Rate Development: {kanton}', fontsize=16, pad = 20)
-  plt.xlabel('Year', fontsize=12)
-  plt.ylabel('Accused rate: change from baseline in %', fontsize=12)
-  plt.axhline(0, color=colour2, linewidth=0.8, linestyle='-', alpha=0.5) #adding line to see baseline
-  plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=5, fontsize=13, frameon=False)  # Legende unter der Grafik
-  plt.grid(True, linestyle='-', alpha=0.6)
-  layout_anpassen(plt.gcf())
-  return plt.gcf()
+    # 4. Add titles, labels, and return the plot
+    plt.title(f'Crime Rate Development: {kanton}', fontsize=16, pad=20)
+    plt.xlabel('Year', fontsize=12)
+    plt.ylabel('Accused rate: change from baseline in %', fontsize=12)
+    plt.axhline(0, color=colour2, linewidth=0.8, linestyle='-',
+                alpha=0.5)  # adding line to see baseline
+    plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=5,
+               fontsize=13, frameon=False)  # Legende unter der Grafik
+    plt.grid(True, linestyle='-', alpha=0.6)
+    layout_anpassen(plt.gcf())
+    return plt.gcf()
 
 
 # Neu (gleicher Stil wie oben): Mindestlohn-Kanton vs. Durchschnitt der Kontrollkantone
 def grafik_trends_durchschnitt(df, kanton, kontrollen):
-  data = df.copy()
-  data['AccusedLog'] = (np.log(data['AccusedRate']))
+    data = df.copy()
+    data['AccusedLog'] = (np.log(data['AccusedRate']))
 
-  plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
-  colour2 = "#14BC60C5"
-  colour_treated = "#0028A5"   # blue (wie die Mindestlohn-Kantone oben)
-  colour_controls = KONTROLL_DURCHSCHNITT_FARBE
+    plt.rcParams['font.family'] = 'Times New Roman'
+    colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
+    colour2 = "#14BC60C5"
+    colour_treated = "#0028A5"   # blue (wie die Mindestlohn-Kantone oben)
+    colour_controls = KONTROLL_DURCHSCHNITT_FARBE
 
-  # 1. Mindestlohn-Kanton und Durchschnitt der Kontrollkantone pro Jahr
-  treated_data = data[data['Canton'] == kanton].groupby('Year', as_index=False)['AccusedLog'].mean()
-  control_data = data[data['Canton'].isin(kontrollen)].groupby('Year', as_index=False)['AccusedLog'].mean()
+    # 1. Mindestlohn-Kanton und Durchschnitt der Kontrollkantone pro Jahr
+    treated_data = data[data['Canton'] == kanton].groupby('Year', as_index=False)[
+        'AccusedLog'].mean()
+    control_data = data[data['Canton'].isin(kontrollen)].groupby(
+        'Year', as_index=False)['AccusedLog'].mean()
 
-  # 2. Creating canvas
-  plt.figure(figsize=(12, 5.5))
+    # 2. Creating canvas
+    plt.figure(figsize=(12, 5.5))
 
-  # 3. Ploting both lines onto same graph
-  for canton_data, name, colour in [(treated_data, kanton, colour_treated),
-    (control_data, 'Control cantons (average)', colour_controls)]:
-    base_value = canton_data['AccusedLog'].iloc[0]
-    canton_data['NormalizedChange'] = (np.exp(canton_data['AccusedLog'] - base_value) - 1) * 100
+    # 3. Ploting both lines onto same graph
+    for canton_data, name, colour in [(treated_data, kanton, colour_treated),
+                                      (control_data, 'Control cantons (average)', colour_controls)]:
+        base_value = canton_data['AccusedLog'].iloc[0]
+        canton_data['NormalizedChange'] = (
+            np.exp(canton_data['AccusedLog'] - base_value) - 1) * 100
 
-    plt.plot(
-        canton_data['Year'],
-        canton_data['NormalizedChange'],
-        marker='o',
-        color=colour,
-        linewidth=2,
-        label=name)
-  if kanton == 'Basel-Stadt': #adding dotted line for minimum-wage-introduction
-    plt.axvline(x=2021, color=colour1, linestyle='dotted', linewidth=1.5, label='Last full year without minimum wage 2021')
-  elif kanton == 'Genf':
-    plt.axvline(x=2019, color=colour1, linestyle='dotted', linewidth=1.5, label='Last full year without minimum wage 2019')
-  elif kanton == 'Neuenburg':
-    plt.axvline(x=2016, color=colour1, linestyle='dotted', linewidth=1.5, label='Last full year without minimum wage 2016')
+        plt.plot(
+            canton_data['Year'],
+            canton_data['NormalizedChange'],
+            marker='o',
+            color=colour,
+            linewidth=2,
+            label=name)
+    if kanton == 'Basel-Stadt':  # adding dotted line for minimum-wage-introduction
+        plt.axvline(x=2021, color=colour1, linestyle='dotted',
+                    linewidth=1.5, label='Last full year without minimum wage 2021')
+    elif kanton == 'Genf':
+        plt.axvline(x=2019, color=colour1, linestyle='dotted',
+                    linewidth=1.5, label='Last full year without minimum wage 2019')
+    elif kanton == 'Neuenburg':
+        plt.axvline(x=2016, color=colour1, linestyle='dotted',
+                    linewidth=1.5, label='Last full year without minimum wage 2016')
 
-  # 4. Add titles, labels, and return the plot
-  plt.title(f'Crime Rate Development: {kanton} vs average of control cantons', fontsize=16, pad = 20)
-  plt.xlabel('Year', fontsize=12)
-  plt.ylabel('Accused rate: change from baseline in %', fontsize=12)
-  plt.axhline(0, color=colour2, linewidth=0.8, linestyle='-', alpha=0.5) #adding line to see baseline
-  plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=3, fontsize=13, frameon=False)  # Legende unter der Grafik
-  plt.text(0.5, -0.24, textwrap.fill('Control cantons: ' + ', '.join(kontrollen), 100), transform=plt.gca().transAxes,
-           ha='center', va='top', fontsize=12)  # Liste der Kontrollkantone unter der Legende
-  plt.grid(True, linestyle='-', alpha=0.6)
-  layout_anpassen(plt.gcf())
-  return plt.gcf()
+    # 4. Add titles, labels, and return the plot
+    plt.title(
+        f'Crime Rate Development: {kanton} vs average of control cantons', fontsize=16, pad=20)
+    plt.xlabel('Year', fontsize=12)
+    plt.ylabel('Accused rate: change from baseline in %', fontsize=12)
+    plt.axhline(0, color=colour2, linewidth=0.8, linestyle='-',
+                alpha=0.5)  # adding line to see baseline
+    plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=3,
+               fontsize=13, frameon=False)  # Legende unter der Grafik
+    plt.text(0.5, -0.24, textwrap.fill('Control cantons: ' + ', '.join(kontrollen), 100), transform=plt.gca().transAxes,
+             # Liste der Kontrollkantone unter der Legende
+             ha='center', va='top', fontsize=12)
+    plt.grid(True, linestyle='-', alpha=0.6)
+    layout_anpassen(plt.gcf())
+    return plt.gcf()
 
 
 # Neu (Annettes Zelle "WITH LOG ACCUSED RATE"): log-Rate pro Jahr, ohne Normierung
 def grafik_trends_log(df, kanton, kontrollen):
-  data = df.copy()
-  data['AccusedLog'] = (np.log(data['AccusedRate']))
+    data = df.copy()
+    data['AccusedLog'] = (np.log(data['AccusedRate']))
 
-  plt.rcParams['font.family'] = 'Times New Roman'
-  colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
+    plt.rcParams['font.family'] = 'Times New Roman'
+    colour1 = CUTOFF_FARBE  # gepunktete Linie (Cutoff)
 
-  # 1. Filtering subset for the selected cantons
-  subset = data[data['Canton'].isin([kanton] + kontrollen)]
+    # 1. Filtering subset for the selected cantons
+    subset = data[data['Canton'].isin([kanton] + kontrollen)]
 
-  # 2. Creating canvas
-  plt.figure(figsize=(12, 5.5))
+    # 2. Creating canvas
+    plt.figure(figsize=(12, 5.5))
 
-  # 3. Ploting all cantons onto same graph
-  for canton in [kanton] + kontrollen:
-    canton_data = subset[subset['Canton'] == canton]
-    plt.plot(
-        canton_data['Year'],
-        canton_data['AccusedLog'],
-        marker='o',
-        # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
-        color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(canton),
-        linewidth=2,
-        label=canton)
-  plt.axvline(x=EINFUEHRUNG[kanton] - 1, color=colour1, linestyle='dotted', linewidth=1.5,
-              label=f'Last full year without minimum wage {EINFUEHRUNG[kanton] - 1}')
+    # 3. Ploting all cantons onto same graph
+    for canton in [kanton] + kontrollen:
+        canton_data = subset[subset['Canton'] == canton]
+        plt.plot(
+            canton_data['Year'],
+            canton_data['AccusedLog'],
+            marker='o',
+            # color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(kontrollen.index(canton)),
+            color=HAUPTKANTON_FARBE if canton == kanton else kontroll_farbe(
+                canton),
+            linewidth=2,
+            label=canton)
+    plt.axvline(x=EINFUEHRUNG[kanton] - 1, color=colour1, linestyle='dotted', linewidth=1.5,
+                label=f'Last full year without minimum wage {EINFUEHRUNG[kanton] - 1}')
 
-  # 4. Add titles, labels, and return the plot
-  plt.title(f'Crime Rate Development (log): {kanton}', fontsize=16, pad = 20)
-  plt.xlabel('Year', fontsize=12)
-  plt.ylabel('Accused rate in log', fontsize=12)
-  plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=5, fontsize=13, frameon=False)  # Legende unter der Grafik
-  plt.grid(True, linestyle='-', alpha=0.6)
-  layout_anpassen(plt.gcf())
-  return plt.gcf()
+    # 4. Add titles, labels, and return the plot
+    plt.title(f'Crime Rate Development (log): {kanton}', fontsize=16, pad=20)
+    plt.xlabel('Year', fontsize=12)
+    plt.ylabel('Accused rate in log', fontsize=12)
+    plt.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12), ncol=5,
+               fontsize=13, frameon=False)  # Legende unter der Grafik
+    plt.grid(True, linestyle='-', alpha=0.6)
+    layout_anpassen(plt.gcf())
+    return plt.gcf()
 
 
 # ============================================================
@@ -258,7 +280,8 @@ def event_study(df, kanton, kontrollen):
     jahr = EINFUEHRUNG[kanton]
 
     treat = df[df["Canton"] == kanton].groupby("Year")["log_rate"].mean()
-    kontrolle = df[df["Canton"].isin(kontrollen)].groupby("Year")["log_rate"].mean()
+    kontrolle = df[df["Canton"].isin(kontrollen)].groupby("Year")[
+        "log_rate"].mean()
 
     differenz = treat - kontrolle
     effekt = differenz - differenz[jahr - 1]
@@ -274,7 +297,8 @@ def grafik_event_study(df, kanton, kontrollen):
     punkte = effekt[(effekt.index != jahr) & (effekt.index != jahr - 1)]
     referenz = effekt[effekt.index == jahr - 1]
 
-    plt.rcParams['font.family'] = 'Times New Roman'  # gleiche Schrift wie Parallel Trends
+    # gleiche Schrift wie Parallel Trends
+    plt.rcParams['font.family'] = 'Times New Roman'
     fig, ax = plt.subplots(figsize=(12, 5.5))
     ax.plot(referenz.index, referenz.values, "o", color="#80B1D3",  # Referenzjahr hellblau
             label=f"Reference year ({jahr - 1})")
@@ -290,9 +314,11 @@ def grafik_event_study(df, kanton, kontrollen):
     ax.set_ylabel("Effect relative to reference year (%)", fontsize=12)
     ax.set_title(f"Event study: {kanton}", fontsize=16, pad=20)
     ax.grid(True, linestyle="-", alpha=0.6)   # Gitter wie Parallel Trends
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3, fontsize=13, frameon=False)  # Legende unter der Grafik
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3,
+              fontsize=13, frameon=False)  # Legende unter der Grafik
     ax.text(0.5, -0.34, textwrap.fill("Control cantons: " + ", ".join(kontrollen), 100), transform=ax.transAxes,
-            ha="center", va="top", fontsize=12)  # Liste der Kontrollkantone unter der Legende
+            # Liste der Kontrollkantone unter der Legende
+            ha="center", va="top", fontsize=12)
     layout_anpassen(fig)
     return fig
 
@@ -343,12 +369,15 @@ def grafik_did(df, kanton, kontrollen):
     kontrolle = np.exp([b0, b0 + b2]) * 100
     kontrafakt = np.exp([b0 + b1, b0 + b1 + b2]) * 100
 
-    plt.rcParams['font.family'] = 'Times New Roman'  # gleiche Schrift wie Parallel Trends
+    # gleiche Schrift wie Parallel Trends
+    plt.rcParams['font.family'] = 'Times New Roman'
     fig, ax = plt.subplots(figsize=(12, 5.5))
     ax.plot(x, kontrafakt, color=HAUPTKANTON_FARBE, linestyle="--",
             label=f"{kanton} without min. wage (counterfactual)")
-    ax.plot(x, treat, color=HAUPTKANTON_FARBE, label=f"{kanton} (minimum wage)")
-    ax.plot(x, kontrolle, color=KONTROLL_DURCHSCHNITT_FARBE, label="Control cantons (average)")
+    ax.plot(x, treat, color=HAUPTKANTON_FARBE,
+            label=f"{kanton} (minimum wage)")
+    ax.plot(x, kontrolle, color=KONTROLL_DURCHSCHNITT_FARBE,
+            label="Control cantons (average)")
 
     # log-skalierte Achse, beschriftet in %
     ax.set_yscale("log")
@@ -367,7 +396,7 @@ def grafik_did(df, kanton, kontrollen):
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=13, frameon=False,
               columnspacing=1.0, handlelength=1.5)  # Legende unter der Grafik
     ax.text(0.5, -0.32, textwrap.fill("Control cantons: " + ", ".join(kontrollen), 100), transform=ax.transAxes,
-            ha="center", va="top", fontsize=12)  # Liste der Kontrollkantone unter der Legende
+            # Liste der Kontrollkantone unter der Legende
+            ha="center", va="top", fontsize=12)
     layout_anpassen(fig)
     return fig
-

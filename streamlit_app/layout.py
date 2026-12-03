@@ -14,23 +14,23 @@ UZH_BLAU = "#0028A5"
 def stil():
     st.markdown(f"""
     <style>
-    /* Inhalt zentriert mit maximaler Breite (besser lesbar auf grossen Bildschirmen) */
+    /* Inhalt zentriert */
     [data-testid="stMainBlockContainer"] {{max-width: 1100px; margin: 0 auto;}}
     h1, h2 {{text-align: center;}}
 
-    /* Untertitel: linksbündig und kleiner */
+    /* Untertitel */
     h3 {{text-align: left; font-size: 1.2rem !important;}}
 
-    /* Beschriftungen der Auswahlfelder: fett, so gross wie normaler Text */
+    /* Beschriftungen der Auswahlfelder */
     [data-testid="stWidgetLabel"] p {{font-weight: 700 !important; font-size: 1rem !important;}}
 
-    /* Seitentitel in UZH-Blau und fett */
+    /* Seitentitel in Blau*/
     h1 {{color: {UZH_BLAU} !important; font-weight: 700 !important;}}
 
     /* Seitenauswahl oben grösser */
     [data-testid="stTopNavLink"] span, [data-testid="stTopNavLink"] p {{font-size: 1.25rem !important;}}
 
-    /* Fliesstext im Blocksatz mit Silbentrennung */
+    /* Blocksatz mit Silbentrennung */
     [data-testid="stMarkdownContainer"] p {{
         text-align: justify;
         hyphens: auto;

@@ -10,7 +10,7 @@ import layout
 st.set_page_config(page_title="Interactive", layout="wide")
 
 layout.stil()
-#layout.uhr()
+# layout.uhr()
 
 
 df = f.daten_laden()
@@ -76,8 +76,10 @@ css = ""
 #     pos = moegliche_kontrollen.index(k) + 1      # Position der Pill in der Liste
 #     farbe = f.kontroll_farbe(nr)                 # gleiche Farbe wie in der Grafik
 for k in kontrollen:
-    pos = moegliche_kontrollen.index(k) + 1      # Position der Pill in der Liste
-    farbe = f.kontroll_farbe(k)                  # feste Farbe pro Kanton, wie in der Grafik
+    # Position der Pill in der Liste
+    pos = moegliche_kontrollen.index(k) + 1
+    # feste Farbe pro Kanton, wie in der Grafik
+    farbe = f.kontroll_farbe(k)
     css += f'.st-key-kontrollen button:nth-of-type({pos})[data-selected="true"] {{background-color: {farbe} !important; border-color: {farbe} !important;}}\n'
 st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
