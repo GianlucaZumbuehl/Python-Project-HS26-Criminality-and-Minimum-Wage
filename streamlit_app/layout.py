@@ -56,7 +56,7 @@ def uhr():
 
 
 # ------------------------------------------------------------
-# Footer (nicht auf der Startseite verwenden)
+# Footer
 # ------------------------------------------------------------
 def footer():
     st.divider()
