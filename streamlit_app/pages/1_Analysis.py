@@ -246,8 +246,7 @@ for 20- to 29-year-olds.
 
 The data of Genf tells us a different story. After the introduction of the minimum wage, 
 the shoplifting rate among 20–29-year-olds doesn’t really drop. Rather, in 2022 and 2023 
-it raises over the pre-policy level. Our estimate accordingly is positive and far from significant. 
-There could be many possible reasons. One possible explanation is that the minimum wage simply
+it raises over the pre-policy level, uur estimate accordingly is positive. But also far from significant, there could be many possible reasons. One possible explanation is that the minimum wage simply
 had no effect in Genf. Another is that the introduction coincided with pandemic measures, as 
 discussed in the limitations.
 """)
@@ -299,6 +298,8 @@ Because of this, we cannot generalise the potential effect to the general popula
 other age groups. Additionally, we argue that Switzerland has a different social security
 system than other countries. Because of this, our results for Switzerland are not
 necessarily generalisable to other countries.
+
+
 """)
 # TODO Basel-Stadt: Detailhandel ab Juli 2023 in der Medienmitteilung prüfen
 
