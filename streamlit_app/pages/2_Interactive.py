@@ -86,6 +86,7 @@ st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 # Ohne Mindestlohn-Kanton keine Analyse möglich
 if kanton is None:
     st.info("Please choose a canton with minimum wage.")
+    layout.footer()  # Footer auch zeigen, wenn hier abgebrochen wird
     st.stop()
 
 st.caption(f"Minimum wage introduced in {f.EINFUEHRUNG[kanton]} "
@@ -94,6 +95,7 @@ st.caption(f"Minimum wage introduced in {f.EINFUEHRUNG[kanton]} "
 # Ohne Kontrollkanton keine Analyse möglich
 if len(kontrollen) == 0:
     st.info("Please choose at least one control canton.")
+    layout.footer()  # Footer auch zeigen, wenn hier abgebrochen wird
     st.stop()
 # ------------------------------------------------------------
 # 2. Parallel Trends (Funktion aus funktionen.py)
